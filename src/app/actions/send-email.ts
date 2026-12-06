@@ -13,10 +13,37 @@ export type FormState = {
   whatsappText?: string;
 };
 
+/**
+ * Normaliza un teléfono argentino a 10 dígitos (código de área + número), o devuelve null si no es válido.
+ * Acepta formatos como "+54 9 351 123-4567", "0351 15 123 4567" o "3511234567".
+ * Rechaza números inventados como "1000000000", "1111111111" o "1234567890".
+ */
+function normalizeArPhone(raw: string): string | null {
+  let d = raw.replace(/\D/g, '');
+  if (d.startsWith('54')) d = d.slice(2);
+  if (d.startsWith('9') && d.length === 11) d = d.slice(1);
+  if (d.startsWith('0')) d = d.slice(1);
+  // Saca el "15" de celular que va después del código de área (de 2 a 4 dígitos).
+  if (d.length === 12) {
+    const at = [2, 3, 4].find((i) => d.slice(i, i + 2) === '15');
+    if (at !== undefined) d = d.slice(0, at) + d.slice(at + 2);
+  }
+  // Los códigos de área argentinos empiezan con 11, 2 o 3.
+  if (!/^(11|[23]\d)\d{8}$/.test(d)) return null;
+  // Números de relleno: 7 o más dígitos iguales seguidos.
+  if (/(\d)\1{6}/.test(d)) return null;
+  return d;
+}
+
 const sendEmailSchema = z.object({
   name: z.string().min(3, { message: 'El nombre debe tener al menos 3 caracteres.' }),
   email: z.string().email({ message: 'Por favor, introduce un correo electrónico válido.' }),
-  phone: z.string().min(10, { message: 'Por favor, introduce un número de teléfono de al menos 10 dígitos.' }),
+  phone: z
+    .string()
+    .transform(normalizeArPhone)
+    .refine((p): p is string => p !== null, {
+      message: 'Ingresá un teléfono argentino válido, con código de área (por ejemplo, 351 123 4567).',
+    }),
   message: z.string().min(10, { message: 'El mensaje debe tener al menos 10 caracteres.' }),
   checkin: z.string().optional(),
   checkout: z.string().optional(),
@@ -82,7 +109,7 @@ export async function sendEmail(
 
 
     //const whatsappLink = `https://wa.me/${process.env.WHATSAPP_API_NUMBER}?text=${encodeURIComponent(`Hola, soy ${name}. Me gustaría hacer una consulta sobre reservas.`)}`;
-    const whatapplinkMail = `https://wa.me/549${phone.replace(/D/g, '')}?text=${encodeURIComponent(`Hola, soy julian de Altos de yaravi. Nos habias dejado una consulta por alojamiento en embalse`)}`;
+    const whatapplinkMail = `https://wa.me/549${phone}?text=${encodeURIComponent(`Hola, soy julian de Altos de yaravi. Nos habias dejado una consulta por alojamiento en embalse`)}`;
 
     await resend.emails.send({
       from: 'altosdeyaravi@resend.dev',
