@@ -31,12 +31,12 @@ export const accommodationsData = [
   {
     id: 1,
     name: "Departamento 1",
-    type: "cabaña",
-    location: "sierras de cordoba",
-    description: "Còmodas instalaciones ,un lugar ideal para descanzar, seguro y cerca de todo. Perfecto para salir en familia",
+    type: "departamento",
+    location: "Embalse, Valle de Calamuchita",
+    description: "Cómodo, seguro y cerca de todo. Un lugar ideal para descansar y perfecto para salir en familia.",
     price: "Consultar",
     guests: 4,
-    features: ["cochera", "asador", "wifi", "parque", "ventilador", "cama 2 plazas", "camas individuales", "vista a las sierras", "cocina equipada"],
+    features: ["cochera", "asador", "wifi", "parque", "ventilador", "cama 2 plazas", "camas individuales", "vista a las sierras", "cocina completa", "smart tv"],
     image: getImage('cabin-1'),
     interiorImages: [
       getImage('cabin-interior-1'),
@@ -50,12 +50,12 @@ export const accommodationsData = [
   {
     id: 2,
     name: "Departamento 2",
-    type: "cabaña",
-    location: "sierras de cordoba",
-    description: "Disfruta de la tranquilidad de las sierras con todas las comodidades que necesitas para una estancia inolvidable.",
+    type: "departamento",
+    location: "Embalse, Valle de Calamuchita",
+    description: "Disfrutá la tranquilidad de Embalse con todas las comodidades que necesitás para una estadía inolvidable, a pocos pasos del lago.",
     price: "Consultar",
-    guests: 5,
-    features: ["cochera", "asador", "wifi", "ventilador", "cama 2 plazas", "camas individuales", "vista a las sierras", "cocina equipada"],
+    guests: 4,
+    features: ["cochera", "asador", "wifi", "ventilador", "cama 2 plazas", "camas individuales", "vista a las sierras", "cocina completa", "smart tv"],
     image: getImage('cabin-1'),
     interiorImages: [
       getImage('cabin-1-interior-1'),
@@ -92,31 +92,45 @@ export const placesToVisitData = [
 export const reviewsData = [
   {
     id: 1,
-    name: "Mariela",
+    name: "Yael Vera",
     rating: 5,
-    review: "El lugar increíble, un sueño, ideal para descansar y conectar con la naturaleza. La cabaña súper cómoda, todo impecable, funciona todo perfecto. La atención excelente.",
-    avatar: "/avatars/01.png"
+    review: "Excelente y cómodo lugar, muy bien atendido por sus dueños y super completo.",
+    avatar: "https://lh3.googleusercontent.com/a/ACg8ocJ9q4z-2g_9s2JbVw-p-QX3x-AmKk_8Z-Y1f-Q5J-A=s40-c-rp-mo-br100"
   },
   {
     id: 2,
-    name: "Gaston",
+    name: "Hugo Issa",
     rating: 5,
-    review: "Hermoso lugar. Muy tranquilo y con instalaciones excelentes. El dueño siempre atento y predispuesto a ayudar. Sin dudas volveremos.",
-    avatar: "/avatars/02.png"
+    review: "Un lugar para volver siempre..muy buena atención..no tenes que traer nada tiene todo como en casa.",
+    avatar: "https://lh3.googleusercontent.com/a-/ALV-UjXb5dGq-tZ7f_x-B9Q_x_7Z-yZ8c_Xz_Z_c_Xz_Z_c_=s40-c-rp-mo-br100"
   },
   {
     id: 3,
-    name: "Juan Cruz",
+    name: "Norma Reid",
     rating: 5,
-    review: "Un lugar increíble para desconectar, es un refugio de paz. Las cabañas son muy cómodas y completas. El entorno natural es soñado.",
-    avatar: "/avatars/03.png"
+    review: "Es una maravilla muy hermoso me encantó lo recomiendo hermoso hermoso 🤩.",
+    avatar: "https://lh3.googleusercontent.com/a/ACg8ocK_p-4A-Y_x-B9Q_x_7Z-yZ8c_Xz_Z_c_Xz_Z_c_=s40-c-rp-mo-br100"
   },
   {
     id: 4,
-    name: "Sofia",
+    name: "Santiago Moron",
     rating: 5,
-    review: "Pasamos un fin de semana espectacular. La atención de Julián es inmejorable, siempre atento a todo. El lugar es un paraíso. ¡Volveremos pronto!",
-    avatar: "/avatars/04.png"
+    review: "Muy accesible, cerca de la ruta, la terminal de ómnibus, el lago y el centro. El lugar súper cómodo, ordenado y...",
+    avatar: "https://lh3.googleusercontent.com/a-/ALV-UjV_A-p-4A-Y_x-B9Q_x_7Z-yZ8c_Xz_Z_c_Xz_Z_c_=s40-c-rp-mo-br100"
+  },
+  {
+    id: 5,
+    name: "Mauricio Vera",
+    rating: 5,
+    review: "Magnífico lugar muy cómodo y con accesibilidad a todas partes.",
+    avatar: "https://lh3.googleusercontent.com/a/ACg8ocJ_q-Z_x-B9Q_x_7Z-yZ8c_Xz_Z_c_Xz_Z_c_=s40-c-rp-mo-br100"
+  },
+  {
+    id: 6,
+    name: "Gladys Moreira",
+    rating: 5,
+    review: "Excelente atención y lugar.",
+    avatar: "https://lh3.googleusercontent.com/a-/ALV-UjW_p-4A-Y_x-B9Q_x_7Z-yZ8c_Xz_Z_c_Xz_Z_c_=s40-c-rp-mo-br100"
   }
 ];
 
@@ -173,7 +187,16 @@ export const shortCircuitsData = [
     travelTime: 'Aprox. 45 min (ida y vuelta)',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1117.4380798203565!2d-64.42818473032808!3d-32.22071286379346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzLCsDEzJzE0LjYiUyA2NMKwMjUnMzkuMiJX!5e1!3m2!1ses-419!2sar!4v1765805913745!5m2!1ses-419!2sar',
     image: getImage('cerro-pistarini'),
-  }
+  },
+  {
+    id: 6,
+    name: 'Segunda Usina',
+    description: 'Un paseo ideal para de un dique con su lago. La Segunda Usina es un lugar tranquilo con ollas naturales y playitas para descansar y refrescarse.',
+    travelTime: 'Aprox. 30 min (ida y vuelta)',
+    mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m24!1m8!1m3!1d40624.08312899109!2d-64.4040397!3d-32.1894837!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x95d29f9580e920c9%3A0xdd937efb8122a0cc!2sAltos%20de%20yaravi%2C%20RJ22%2B47%2C%20X5856%20Embalse%2C%20C%C3%B3rdoba!3m2!1d-32.1997368!2d-64.3993526!4m5!1s0x95cd61ed56ce18a1%3A0x45ed14b5e3ddeb03!2sSegunda%20Usina%2C%20X5857%2C%20C%C3%B3rdoba!3m2!1d-32.1655594!2d-64.3797678!5e1!3m2!1ses-419!2sar!4v1771522852359!5m2!1ses-419!2sar',
+    image: getImage('segunda-usina'),
+  },
+
 ];
 
 export const whereToEatData = [
@@ -188,14 +211,14 @@ export const whereToEatData = [
     id: 2,
     name: "Parrilla las Brasas",
     description: "Las mejores carnes a la parrilla, chivito y especialidad en ranas y pejerrey.",
-    logo: getImageRestaurant('comida-2'),
+    logo: getImageRestaurant('comida-3'),
     phone: "3571-4878888"
   },
   {
     id: 3,
     name: "Tom Blake",
     description: "Bar-restaurant, picadas, hamburguesas y cervezas artesanales.",
-    logo: getImageRestaurant('comida-3'),
+    logo: getImageRestaurant('comida-2'),
     phone: "3571-310426"
   },
   {
@@ -204,6 +227,13 @@ export const whereToEatData = [
     description: "Especialidad en milanesas, variedad de pizzas y guarniciones.",
     logo: getImageRestaurant('comida-4'),
     phone: "3571-485774"
+  },
+  {
+    id: 5,
+    name: "La Blonda",
+    description: "Especialidad en milanesas, tacos, pizzas y cerveza artesanal.",
+    logo: getImageRestaurant('comida-5'),
+    phone: "3571-631490"
   }
 ];
 

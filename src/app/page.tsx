@@ -1,53 +1,54 @@
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import Hero from '@/components/sections/hero';
+import Highlights from '@/components/sections/highlights';
 import Accommodations from '@/components/sections/accommodations';
 import Gallery from '@/components/sections/gallery';
-import Contact from '@/components/sections/contact';
-import PlacesToVisit from '@/components/sections/places-to-visit';
+import Explore from '@/components/sections/explore';
 import LocationMap from '@/components/sections/location-map';
 import Reviews from '@/components/sections/reviews';
+import Contact from '@/components/sections/contact';
 import { AnimatedSection } from '@/components/shared/animated-section';
-import { ScrollToTopButton } from '@/components/shared/ScrollToTopButton';
-import WhereToEat from '@/components/sections/whereToEat';
-import TouristCircuits from '@/components/sections/TouristicsCircuits';
-
-
-
+import { FloatingWhatsapp } from '@/components/shared/floating-whatsapp';
+import { ScrollToTop } from '@/components/shared/scroll-to-top';
 
 export default function Home() {
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <div className="min-h-dvh bg-background">
       <Header />
+
       <main>
         <Hero />
+        <Highlights />
+
         <AnimatedSection>
           <Accommodations />
         </AnimatedSection>
+
         <AnimatedSection>
           <Gallery />
         </AnimatedSection>
+
         <AnimatedSection>
-          <PlacesToVisit />
+          <Explore />
         </AnimatedSection>
-        <AnimatedSection>
-          <TouristCircuits />
-        </AnimatedSection>
-        <AnimatedSection>
-          <WhereToEat />
-        </AnimatedSection>
+
         <AnimatedSection>
           <LocationMap />
         </AnimatedSection>
+
         <AnimatedSection>
           <Reviews />
         </AnimatedSection>
+
         <AnimatedSection>
           <Contact />
         </AnimatedSection>
       </main>
+
       <Footer />
-      <ScrollToTopButton />
+      <ScrollToTop />
+      <FloatingWhatsapp />
     </div>
   );
 }
